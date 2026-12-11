@@ -2,7 +2,7 @@
 
 Building blocks for event-locked time-series analysis: condition raw continuous signals, extract event-aligned windows, baseline-correct and statistically test per-trial responses, segment functional response archetypes via unsupervised clustering, and generate diagnostic population visualizations.
 
-Applies to any repeated-trial signal-analysis setting: sensor readings around a trigger, a physiological trace around a stimulus, a log metric around a deploy — anything reducible to "(signal, event times) in, per-trial response & archetypes out."
+Applies to any repeated-trial signal-analysis setting: sensor readings around a trigger, a physiological trace around a stimulus, a log metric around a deploy.
 
 ![Event-Locked Population Response Summary](assets/population_summary.png)
 
@@ -82,6 +82,7 @@ See [`notebooks/workflow.ipynb`](notebooks/workflow.ipynb) for a runnable demo o
 
 ## Project layout
 
+--------
 signal-analytics-toolkit/
 ├── assets/
 │   ├── population_summary.png   # sorted response heatmap + population trace
@@ -100,6 +101,7 @@ signal-analytics-toolkit/
 ├── notebooks/                   # runnable example workflow
 ├── pyproject.toml
 └── requirements.txt
+--------
 
 ## Testing
 
