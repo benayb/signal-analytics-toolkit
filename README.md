@@ -26,6 +26,7 @@ Applies to any repeated-trial signal-analysis setting: sensor readings around a 
 git clone [https://github.com/benayb/signal-analytics-toolkit.git](https://github.com/benayb/signal-analytics-toolkit.git)
 cd signal-analytics-toolkit
 python -m pip install -e ".[dev]"
+```
 
 ## Usage
 
