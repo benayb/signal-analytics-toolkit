@@ -29,7 +29,7 @@ python -m pip install -e ".[dev]"
 ```
 
 ## Usage
-```
+```ruby
 import numpy as np
 from signal_analytics_toolkit import (
     simulate_multichannel_recording,
