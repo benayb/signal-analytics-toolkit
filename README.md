@@ -26,9 +26,10 @@ Applies to any repeated-trial signal-analysis setting: sensor readings around a 
 git clone [https://github.com/benayb/signal-analytics-toolkit.git](https://github.com/benayb/signal-analytics-toolkit.git)
 cd signal-analytics-toolkit
 python -m pip install -e ".[dev]"
+```
 
 ## Usage
-
+```
 import numpy as np
 from signal_analytics_toolkit import (
     simulate_multichannel_recording,
@@ -77,10 +78,10 @@ matched = match_nearest_unique(source_timestamps, target_timestamps)
 binned = bin_average(time, values, bin_edges=np.arange(0, 60, 1.0))
 
 See [`notebooks/workflow.ipynb`](notebooks/workflow.ipynb) for a runnable demo of the pipeline on a synthetic multi-channel recording.
+```
 
 ## Project layout
 
-```
 signal-analytics-toolkit/
 ├── assets/
 │   ├── population_summary.png   # sorted response heatmap + population trace
@@ -99,7 +100,6 @@ signal-analytics-toolkit/
 ├── notebooks/                   # runnable example workflow
 ├── pyproject.toml
 └── requirements.txt
-```
 
 ## Testing
 
