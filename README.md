@@ -78,8 +78,8 @@ matched = match_nearest_unique(source_timestamps, target_timestamps)
 binned = bin_average(time, values, bin_edges=np.arange(0, 60, 1.0))
 
 ```
-See [`notebooks/workflow.ipynb`](notebooks/workflow.ipynb) for a runnable demo of the pipeline on a synthetic multi-channel recording.
 
+See [`notebooks/workflow.ipynb`](notebooks/workflow.ipynb) for a runnable demo of the pipeline on a synthetic multi-channel recording.
 
 ## Project layout
 
