@@ -82,26 +82,26 @@ See [`notebooks/workflow.ipynb`](notebooks/workflow.ipynb) for a runnable demo o
 
 ## Project layout
 
---------
+```
 signal-analytics-toolkit/
-├── assets/
-│   ├── population_summary.png   # sorted response heatmap + population trace
-│   └── cluster_archetypes.png   # discovered functional response profiles
-├── src/signal_analytics_toolkit/
-│   ├── filtering.py             # bandpass_filter, notch_filter, smooth_signal
-│   ├── windows.py               # extract_event_windows, baseline_correct_windows
-│   ├── summary.py               # zscore_baseline, linear_detrend, trial_average, window_auc
-│   ├── significance.py          # paired_response_test, trial_proportion_test
-│   ├── clustering.py            # ClusterResult, cluster_response_profiles
-│   ├── visualization.py         # plot_event_heatmap, plot_cluster_profiles
-│   ├── matching.py              # match_nearest_unique
-│   ├── binning.py               # bin_average, group_average
-│   └── simulate.py              # SyntheticRecording, simulate_multichannel_recording
-├── tests/                       # pytest, synthetic signals only
-├── notebooks/                   # runnable example workflow
-├── pyproject.toml
-└── requirements.txt
---------
+    ├── assets/
+    │   ├── population_summary.png   # sorted response heatmap + population trace
+    │   └── cluster_archetypes.png   # discovered functional response profiles
+    ├── src/signal_analytics_toolkit/
+    │   ├── filtering.py             # bandpass_filter, notch_filter, smooth_signal
+    │   ├── windows.py               # extract_event_windows, baseline_correct_windows
+    │   ├── summary.py               # zscore_baseline, linear_detrend, trial_average, window_auc
+    │   ├── significance.py          # paired_response_test, trial_proportion_test
+    │   ├── clustering.py            # ClusterResult, cluster_response_profiles
+    │   ├── visualization.py         # plot_event_heatmap, plot_cluster_profiles
+    │   ├── matching.py              # match_nearest_unique
+    │   ├── binning.py               # bin_average, group_average
+    │   └── simulate.py              # SyntheticRecording, simulate_multichannel_recording
+    ├── tests/                       # pytest, synthetic signals only
+    ├── notebooks/                   # runnable example workflow
+    ├── pyproject.toml
+    └── requirements.txt
+```
 
 ## Testing
 
