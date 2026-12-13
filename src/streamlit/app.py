@@ -16,7 +16,7 @@ st.set_page_config(
 
 st.title("Event-Locked Multi-Channel Signal Analysis")
 st.caption(
-    "Upload a multi-channel time-series CSV (or use the built-in synthetic generator)"
+    "Upload a multi-channel time-series CSV (or use the built-in synthetic generator) "
     "to filter signals, extract event-locked windows, run statistical tests, and cluster event onset responses."
 )
 
