@@ -105,8 +105,8 @@ channel_names: list[str]
 if data_mode == "Upload CSV":
     if uploaded_file is None:
         st.info(
-            "👈 **Upload a CSV file** in the sidebar to begin, or click "
-            "**Download Sample CSV** to test the expected format."
+            "← **Upload a CSV file** in the sidebar to begin analysis.  \n "
+            "Click**Download Sample CSV** to test the expected format."
         )
         with st.expander("Expected CSV Format", expanded=True):
             st.markdown(
