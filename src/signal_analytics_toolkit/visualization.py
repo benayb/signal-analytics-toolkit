@@ -13,7 +13,7 @@ def plot_event_heatmap(
     cmap: str = "RdBu_r",
     title: str = "Event-Locked Population Response",
     ylabel: str = "Channel (sorted)",
-    cbar_label: str = "Normalized Response (Z)",
+    cbar_label: str = "Normalized Response (zS)",
     save_path: str | None = None,
 ) -> tuple[plt.Figure, tuple[plt.Axes, plt.Axes]]:
     """Plot a sorted channel-by-time heatmap paired with population mean ± SEM trace.
@@ -102,7 +102,7 @@ def plot_cluster_profiles(
     time: np.ndarray,
     save_path: str | None = None,
 ) -> tuple[plt.Figure, np.ndarray]:
-    """Plot mean ± SEM response trajectories for each discovered cluster archetype."""
+    """Plot mean ± SEM response trajectories for each discovered cluster."""
     valid_clusters = sorted(c for c in np.unique(labels) if c >= 0)
     n_clusters = len(valid_clusters)
 
@@ -125,7 +125,7 @@ def plot_cluster_profiles(
         ax.fill_between(time, mean - sem, mean + sem, color=color, alpha=0.22)
         ax.axvline(0, color="k", linestyle="--", linewidth=1.0)
         ax.axhline(0, color="gray", linestyle=":", linewidth=0.9)
-        ax.set_title(f"Archetype {cid + 1} (n={sub.shape[0]})", fontsize=10, fontweight="bold")
+        ax.set_title(f"Cluster {cid + 1} (n={sub.shape[0]})", fontsize=10, fontweight="bold")
         ax.set_xlabel("Time (s)")
         if idx == 0:
             ax.set_ylabel("Normalized Response (Z)")

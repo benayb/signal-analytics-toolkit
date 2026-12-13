@@ -1,8 +1,8 @@
 """Extract and baseline-correct fixed-length windows around event times.
 
-The recurring pattern this generalizes: given a continuous signal and
-a list of event onset indices, cut out a ``[onset - pre, onset + post]``
-window around each one, then subtract that window's own pre-event
+Given a continuous signal and a list of event onset indices,
+cut out a ``[onset - pre, onset + post]`` window around each one,
+then subtract that window's own pre-event
 baseline so responses are comparable across trials regardless of
 slow drift in the raw signal.
 """
