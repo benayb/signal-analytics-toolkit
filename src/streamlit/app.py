@@ -1,10 +1,16 @@
 from __future__ import annotations
 
 import io
+import sys
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
+
+SRC_DIR = Path(__file__).resolve().parents[1]
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 import signal_analytics_toolkit as sa
 
