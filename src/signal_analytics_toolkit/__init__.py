@@ -66,3 +66,4 @@ __all__ = [
     "plot_event_heatmap",
     "plot_cluster_profiles",
 ]
+
