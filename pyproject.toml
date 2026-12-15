@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "signal-analytics-toolkit"
 version = "0.1.0"
-description = "Event-locked time-series analysis"
+description = "Event-locked time-series signal analysis"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

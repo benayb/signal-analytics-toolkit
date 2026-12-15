@@ -11,12 +11,18 @@ def _theme_colors(dark_mode: bool) -> dict[str, str]:
             "zero": "#64748b",    # Subtle slate dotted zero line
             "trace": "#f8fafc",   # High-contrast mean trace
             "fill": "#38bdf8",    # Sky-blue SEM shading
+            "text": "#f8fafc",    # Titles and axis labels
+            "muted": "#94a3b8",   # Tick labels
+            "spine": "#475569",   # Axis border spines
         }
     return {
         "event": "#0f172a",
         "zero": "#94a3b8",
         "trace": "#1f2937",
         "fill": "#3b82f6",
+        "text": "#0f172a",
+        "muted": "#475569",
+        "spine": "#cbd5e1",
     }
 
 def _format_cbar_label(signal_unit: str) -> str:
@@ -27,7 +33,6 @@ def _format_cbar_label(signal_unit: str) -> str:
     elif signal_unit in ["Hz", "µV", "a.u."]:
         return f"Response ({signal_unit})"
     return f"Response ({signal_unit})"
-
 
 def plot_event_heatmap(
     windows: np.ndarray,
@@ -76,6 +81,8 @@ def plot_event_heatmap(
         Optional explicit override for the colorbar label.
     save_path : str or None, default=None
         Optional file path to export the figure (e.g. ``"assets/population_summary.png"``).
+    dark_mode : bool, default=True
+        Use high-contrast light foreground colors for dark backgrounds.
     """
     arr = np.asarray(windows, dtype=float)
     if arr.ndim == 3:
@@ -107,6 +114,8 @@ def plot_event_heatmap(
         cbar_label if cbar_label is not None else _format_cbar_label(signal_unit)
     )
 
+    colors = _theme_colors(dark_mode)
+
     fig = plt.figure(figsize=(6, 4), constrained_layout=True)
     gs = GridSpec(2, 2, figure=fig, height_ratios=[3, 1.3], width_ratios=[40, 1])
 
@@ -114,11 +123,6 @@ def plot_event_heatmap(
     ax_cbar = fig.add_subplot(gs[0, 1])
     ax_trace = fig.add_subplot(gs[1, 0], sharex=ax_heat)
 
-    fig.patch.set_alpha(0.0)
-    for ax in [ax_heat, ax_cbar, ax_trace]:
-        ax.patch.set_alpha(0.0)
-
-    colors = _theme_colors(dark_mode)
     im = ax_heat.imshow(
         mean_mat,
         aspect="auto",
@@ -129,10 +133,17 @@ def plot_event_heatmap(
         vmax=vlim[1],
     )
     ax_heat.axvline(0, color=colors["event"], linestyle="--", linewidth=1.2)
-    ax_heat.set_ylabel(resolved_ylabel)
-    ax_heat.set_title(title, fontweight="bold")
+    ax_heat.set_ylabel(resolved_ylabel, color=colors["text"])
+    ax_heat.set_title(title, fontweight="bold", color=colors["text"])
+    ax_heat.tick_params(colors=colors["muted"])
     plt.setp(ax_heat.get_xticklabels(), visible=False)
-    fig.colorbar(im, cax=ax_cbar, label=resolved_cbar)
+    for spine in ax_heat.spines.values():
+        spine.set_color(colors["spine"])
+
+    cbar = fig.colorbar(im, cax=ax_cbar)
+    cbar.set_label(resolved_cbar, color=colors["text"])
+    cbar.ax.tick_params(colors=colors["muted"])
+    cbar.outline.set_edgecolor(colors["spine"])
 
     # Population mean ± SEM across rows
     pop_mean = np.nanmean(mean_mat, axis=0)
@@ -144,16 +155,22 @@ def plot_event_heatmap(
     ax_trace.axhline(0, color=colors["zero"], linestyle=":", linewidth=1.0)
     ax_trace.axvline(0, color=colors["event"], linestyle="--", linewidth=1.2)
 
-    ax_trace.set_xlabel(f"Time relative to event ({time_unit})")
-    ax_trace.set_ylabel(f"Mean ± SEM ({signal_unit})")
+    ax_trace.set_xlabel(f"Time relative to event ({time_unit})", color=colors["text"])
+    ax_trace.set_ylabel(f"Mean ± SEM ({signal_unit})", color=colors["text"])
+    ax_trace.tick_params(colors=colors["muted"])
     ax_trace.spines["top"].set_visible(False)
     ax_trace.spines["right"].set_visible(False)
+    ax_trace.spines["bottom"].set_color(colors["spine"])
+    ax_trace.spines["left"].set_color(colors["spine"])
+
+    fig.patch.set_facecolor("none")
+    for ax in (ax_heat, ax_cbar, ax_trace):
+        ax.set_facecolor("none")
 
     if save_path is not None:
-        fig.savefig(save_path, dpi=300, bbox_inches="tight")
+        fig.savefig(save_path, dpi=300, bbox_inches="tight", transparent=True)
 
     return fig, (ax_heat, ax_trace)
-
 
 def plot_cluster_profiles(
     profiles: np.ndarray,
@@ -163,7 +180,7 @@ def plot_cluster_profiles(
     time_unit: str = "s",
     ylabel: str | None = None,
     save_path: str | None = None,
-    dark_mode: bool = True,
+    dark_mode: bool = False,
 ) -> tuple[plt.Figure, np.ndarray]:
     """Plot mean ± SEM response trajectories for each discovered cluster."""
     valid_clusters = sorted(c for c in np.unique(labels) if c >= 0)
@@ -193,10 +210,6 @@ def plot_cluster_profiles(
         else plt.cm.tab10.colors
     )
 
-    fig.patch.set_alpha(0.0)
-    for ax in fig.axes:
-        ax.patch.set_alpha(0.0)
-
     for idx, cid in enumerate(valid_clusters):
         ax = axes[idx]
         sub = profiles[labels == cid]
@@ -209,13 +222,27 @@ def plot_cluster_profiles(
         ax.fill_between(time, mean - sem, mean + sem, color=color, alpha=0.22)
         ax.axvline(0, color=theme["event"], linestyle="--", linewidth=1.0)
         ax.axhline(0, color=theme["zero"], linestyle=":", linewidth=0.9)
-        ax.set_title(f"Cluster {cid + 1} (n={sub.shape[0]})", fontsize=10, fontweight="bold")
-        ax.set_xlabel(f"Time ({time_unit})")
+
+        ax.set_title(
+            f"Cluster {cid + 1} (n={sub.shape[0]})",
+            fontsize=10,
+            fontweight="bold",
+            color=theme["text"],
+        )
+        ax.set_xlabel(f"Time ({time_unit})", color=theme["text"])
         if idx == 0:
-            ax.set_ylabel(resolved_ylabel)
+            ax.set_ylabel(resolved_ylabel, color=theme["text"])
+
+        ax.tick_params(colors=theme["muted"])
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
+        ax.spines["bottom"].set_color(theme["spine"])
+        ax.spines["left"].set_color(theme["spine"])
+        ax.set_facecolor("none")
+
+    fig.patch.set_facecolor("none")
+
     if save_path is not None:
-        fig.savefig(save_path, dpi=300, bbox_inches="tight")
+        fig.savefig(save_path, dpi=300, bbox_inches="tight", transparent=True)
 
     return fig, axes

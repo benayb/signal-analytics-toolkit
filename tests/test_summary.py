@@ -8,8 +8,8 @@ def test_zscore_baseline_1d():
     signal = np.concatenate([np.full(10, 5.0), np.full(10, 15.0)])
     z = zscore_baseline(signal, baseline_start=0, baseline_end=10)
 
-    # baseline itself has zero variance -> std forced to NaN, so it should
-    # not blow up to inf; use a baseline with some spread instead
+    # baseline itself has zero variance and should be all zeros
+    assert np.all(z[:10] == 0.0)
     signal2 = np.array([1.0, 2.0, 3.0, 4.0, 100.0])
     z2 = zscore_baseline(signal2, baseline_start=0, baseline_end=3)
     baseline_mean = np.mean([1.0, 2.0, 3.0])
