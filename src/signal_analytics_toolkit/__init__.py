@@ -27,8 +27,8 @@ times) as input.
 - matching:      one-to-one nearest-value matching between two arrays
 - binning:       average values into fixed time bins, or by an
                  arbitrary group label
-- filtering:     bandpass, notch, and smoothing filters for 1D or 2D
-                 signals
+- processing:    bandpass, notch, and smoothing filters for 1D or 2D
+                 signals and z-scoring
 - clustering:    cluster response profiles across channels or trials
 - visualization: heatmaps and cluster profile plots for visualizing
                  event-locked responses
@@ -42,7 +42,7 @@ from .summary import zscore_baseline, linear_detrend, trial_average, window_auc
 from .significance import paired_response_test, trial_proportion_test
 from .matching import match_nearest_unique
 from .binning import bin_average, group_average
-from .filtering import bandpass_filter, notch_filter, smooth_signal
+from .processing import bandpass_filter, notch_filter, smooth_signal, zscore_traces
 from .clustering import cluster_response_profiles
 from .visualization import plot_event_heatmap, plot_cluster_profiles
 
@@ -50,7 +50,6 @@ __all__ = [
     "simulate_multichannel_recording",
     "extract_event_windows",
     "baseline_correct_windows",
-    "zscore_baseline",
     "linear_detrend",
     "trial_average",
     "window_auc",
@@ -62,6 +61,7 @@ __all__ = [
     "bandpass_filter",
     "notch_filter",
     "smooth_signal",
+    "zscore_traces",
     "cluster_response_profiles",
     "plot_event_heatmap",
     "plot_cluster_profiles",

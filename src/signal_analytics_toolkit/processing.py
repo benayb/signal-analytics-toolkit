@@ -71,3 +71,14 @@ def smooth_signal(
     if window_length % 2 == 0 or window_length <= polyorder:
         raise ValueError("window_length must be odd and strictly greater than polyorder.")
     return signal.savgol_filter(arr, window_length=window_length, polyorder=polyorder, axis=axis)
+
+def zscore_traces(
+    signal: np.ndarray,
+    axis: int = -1,
+    eps: float = 1e-8,
+) -> np.ndarray:
+    """Standardize continuous traces along time to zero mean and unit variance."""
+    arr = np.asarray(signal, dtype=float)
+    mean = np.nanmean(arr, axis=axis, keepdims=True)
+    std = np.nanstd(arr, axis=axis, keepdims=True)
+    return (arr - mean) / np.maximum(std, eps)
