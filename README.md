@@ -30,11 +30,18 @@ python -m pip install -e ".[dev]"
 
 ## Usage
 
-### 1. Deployed App
+### 1. Live Web App (No Installation Required)
+Explore the dashboard directly in your browser using the built-in synthetic multi-channel recording or uploading your own time-series CSV:  
+👉 **[Launch Signal Analytics App](https://signal-analytics.streamlit.app/)** (Event-Locked Multi-Trace Signal Analyzer)
 
-[https://signal-analytics.streamlit.app/](https://signal-analytics.streamlit.app/)
+### 2. Run Locally
+From the root of the repository, launch the Streamlit dashboard:
 
-### 2. Python API
+```bash
+streamlit run src/streamlit/app.py
+```
+
+### 3. Python API
 
 `signal_analytics_toolkit` works with any 2D continuous signal matrix of shape `(n_traces, n_time)`—whether rows represent sorted neural units, segmented imaging cells, LFP/EEG channels, or sensor streams.
 
@@ -97,13 +104,6 @@ sa.plot_cluster_profiles(
     save_path="cluster_profiles.png",
     dark_mode=False
 )
-```
-
-### 3. Interactive Streamlit Dashboard
-
-```bash
-cd ./src/streamlit/
-streamlit run app.py
 ```
 
 ## Project layout
