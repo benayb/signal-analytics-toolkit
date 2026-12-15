@@ -4,7 +4,7 @@ Event-locked signal analysis for electrophysiology and multi-cell recordings. Pr
 
 Built for neural and physiological time series, and applicable to any triggered sensor or telemetry data.
 
-![Event-Locked Population Response Summary](assets/population_summary.png)
+![Event-Locked Population Response Summary](assets/event_heatmap.png)
 
 ## What it does
 
@@ -30,7 +30,11 @@ python -m pip install -e ".[dev]"
 
 ## Usage
 
-### 1. Python API
+### 1. Deployed App
+
+[https://signal-analytics.streamlit.app/](https://signal-analytics.streamlit.app/)
+
+### 2. Python API
 
 `signal_analytics_toolkit` works with any 2D continuous signal matrix of shape `(n_traces, n_time)`—whether rows represent sorted neural units, segmented imaging cells, LFP/EEG channels, or sensor streams.
 
@@ -95,7 +99,7 @@ sa.plot_cluster_profiles(
 )
 ```
 
-### 2. Interactive Streamlit Dashboard
+### 3. Interactive Streamlit Dashboard
 
 ```bash
 cd ./src/streamlit/
