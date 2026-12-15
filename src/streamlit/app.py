@@ -86,9 +86,6 @@ with st.sidebar:
             mime="text/csv",
             width='stretch'
         )
-    
-    st.divider()
-    st.header("2. Labels & Units")
 
     entity_label = st.selectbox(
     "Signal label",
@@ -123,7 +120,7 @@ with st.sidebar:
         )
 
     st.divider()
-    st.header("3. Signal Processing")
+    st.header("2. Signal Processing")
     apply_bandpass = st.checkbox("Zero-phase Butterworth bandpass", value=True)
     col_bp1, col_bp2 = st.columns(2)
     lowcut = col_bp1.number_input("Lowcut (Hz)", min_value=0.01, value=0.15, step=0.05)
@@ -139,7 +136,7 @@ with st.sidebar:
     )
 
     st.divider()
-    st.header("4. Event Windowing")
+    st.header("3. Event Windowing")
     pre_sec = st.number_input("Pre-event baseline (s)", min_value=0.1, value=1.0, step=0.25)
     post_sec = st.number_input("Post-event window (s)", min_value=0.2, value=4.0, step=0.5)
     apply_baseline = st.checkbox(
@@ -149,7 +146,7 @@ with st.sidebar:
     )
 
     st.divider()
-    st.header("5. Clustering")
+    st.header("4. Clustering")
     only_sig = st.checkbox(
         f"Cluster only significant {entity_label.lower()} (p < 0.05)",
         value=True,
