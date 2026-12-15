@@ -1,19 +1,16 @@
 """Test whether a per-trial response differs significantly from baseline.
 
-Two levels of test, matching two common repeated-measures designs:
-
-- ``paired_response_test``: you already have one summary value per
+- ``paired_response_test``: given a summary value per
   trial (e.g. a window mean) for baseline and response — run a
   paired (Wilcoxon signed-rank) test per unit across trials.
-- ``trial_proportion_test``: you have raw baseline/response samples
+- ``trial_proportion_test``: given raw baseline/response samples
   per trial — run a rank-sum test within each trial, then call a
   unit significant if enough of its trials individually cleared the
   threshold. Better suited when trial counts are small enough that a
   single paired test across trials is underpowered.
 
 Both return a per-unit direction (did the response go up or down)
-alongside significance, since "significant" alone doesn't say which
-way.
+alongside significance.
 """
 
 from __future__ import annotations
