@@ -107,10 +107,10 @@ streamlit run app.py
 ```
 signal-analytics-toolkit/
     ├── assets/
-    │   ├── population_summary.png   # sorted response heatmap + population trace
-    │   └── cluster_archetypes.png   # discovered functional response profiles
+    │   ├── event_heatmap.png        # sorted response heatmap + population trace
+    │   └── cluster_profiles.png     # functional response profiles clustered with unsupervised machine learning
     ├── src/signal_analytics_toolkit/
-    │   ├── processing.py             # bandpass_filter, notch_filter, smooth_signal, zscore_traces
+    │   ├── processing.py            # bandpass_filter, notch_filter, smooth_signal, zscore_traces
     │   ├── windows.py               # extract_event_windows, baseline_correct_windows
     │   ├── summary.py               # linear_detrend, trial_average, window_auc
     │   ├── significance.py          # paired_response_test, trial_proportion_test
@@ -119,6 +119,8 @@ signal-analytics-toolkit/
     │   ├── matching.py              # match_nearest_unique
     │   ├── binning.py               # bin_average, group_average
     │   └── simulate.py              # SyntheticRecording, simulate_multichannel_recording
+    ├── src/streamlit/
+    │   ├── app.py                   # interactive Streamlit dashboard
     ├── tests/                       # pytest, synthetic signals only
     ├── notebooks/                   # runnable example workflow
     ├── pyproject.toml
