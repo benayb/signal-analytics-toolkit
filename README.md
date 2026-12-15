@@ -1,8 +1,8 @@
 # signal-analytics-toolkit
 
-Building blocks for event-locked time-series analysis: condition raw continuous signals, extract event-aligned windows, baseline-correct and statistically test per-trial responses, segment functional response archetypes via unsupervised clustering, and generate diagnostic population visualizations.
+Event-locked signal analysis for electrophysiology and multi-cell recordings. Process raw continuous traces, extract event-aligned windows, statistically test trial-by-trial responses, cluster response archetypes, and plot multi-cell population activity.
 
-Applies to any repeated-trial signal-analysis setting: sensor readings around a trigger, a physiological trace around a stimulus, a log metric around a deploy.
+Built for neural and physiological time series, and applicable to any triggered sensor or telemetry data.
 
 ![Event-Locked Population Response Summary](assets/population_summary.png)
 
