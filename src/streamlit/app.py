@@ -35,7 +35,7 @@ st.set_page_config(
     layout="wide",
 )
 
-st.title("Peri-Event Multi-Trace Signal Analyzer")
+st.title("Event-locked Multi-Trace Signal Analyzer")
 st.caption(
     "Upload a multi-trace time-series CSV (or use the built-in synthetic generator) "
     "to filter and normalize raw signals, extract event-locked windows, run statistical tests, and cluster event onset responses."
