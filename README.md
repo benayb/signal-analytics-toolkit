@@ -30,8 +30,6 @@ python -m pip install -e ".[dev]"
 
 ## Usage
 
-## Usage
-
 ### 1. Python API
 
 `signal_analytics_toolkit` works with any 2D continuous signal matrix of shape `(n_traces, n_time)`—whether rows represent sorted neural units, segmented imaging cells, LFP/EEG channels, or sensor streams.
@@ -97,7 +95,7 @@ sa.plot_cluster_profiles(
 )
 ```
 
-Interactive Streamlit Dashboard
+### 2. Interactive Streamlit Dashboard
 
 ```bash
 cd ./src/streamlit/
